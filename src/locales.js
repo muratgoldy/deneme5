@@ -133,6 +133,23 @@ export const locales = {
     footer_main: 'Made with ❤️ to brighten your day, every day.',
     footer_sub: 'Share BrightDay with someone who needs it today.',
     lang_en: 'EN', lang_es: 'ES', lang_tr: 'TR', lang_zh: 'ZH',
+
+    // AI Coach
+    tab_coach: '🤖 AI Coach',
+    coach_title: 'Your AI Coach',
+    coach_subtitle: 'Tell me how you feel right now. I\'ll give you a personal affirmation and a 2-minute exercise made just for you.',
+    coach_label: 'How are you feeling?',
+    coach_placeholder: 'e.g. I\'m tired and I have a lot to do today...',
+    coach_examples: ['I\'m tired', 'I feel stressed', 'I\'m a bit sad', 'I can\'t focus'],
+    coach_button: 'Get my spark ✨',
+    coach_thinking: 'Thinking...',
+    coach_affirmation: 'Your personal affirmation',
+    coach_exercise: 'Your 2-minute exercise',
+    coach_again: '↻ Try another one',
+    coach_error: 'Something went wrong. Please try again in a moment.',
+    coach_busy: 'The coach is busy right now. Please try again in a minute.',
+    coach_not_configured: 'The AI coach isn\'t switched on yet. Please check back soon!',
+    coach_disclaimer: 'The AI coach is here for everyday motivation, not medical advice. If you\'re in crisis, please contact a local emergency number or someone you trust.',
   },
 
   // ─────────────────────────────────────────────
@@ -257,6 +274,23 @@ export const locales = {
     footer_main: 'Hecho con ❤️ para iluminar tu día, cada día.',
     footer_sub: 'Comparte BrightDay con alguien que lo necesite hoy.',
     lang_en: 'EN', lang_es: 'ES', lang_tr: 'TR', lang_zh: 'ZH',
+
+    // AI Coach
+    tab_coach: '🤖 Coach IA',
+    coach_title: 'Tu Coach IA',
+    coach_subtitle: 'Cuéntame cómo te sientes ahora. Te daré una afirmación personal y un ejercicio de 2 minutos hecho para ti.',
+    coach_label: '¿Cómo te sientes?',
+    coach_placeholder: 'p. ej. Estoy cansado y tengo mucho que hacer hoy...',
+    coach_examples: ['Estoy cansado', 'Me siento estresado', 'Estoy un poco triste', 'No me puedo concentrar'],
+    coach_button: 'Dame mi chispa ✨',
+    coach_thinking: 'Pensando...',
+    coach_affirmation: 'Tu afirmación personal',
+    coach_exercise: 'Tu ejercicio de 2 minutos',
+    coach_again: '↻ Probar otro',
+    coach_error: 'Algo salió mal. Por favor intenta de nuevo en un momento.',
+    coach_busy: 'El coach está ocupado ahora. Intenta de nuevo en un minuto.',
+    coach_not_configured: 'El coach IA aún no está activado. ¡Vuelve pronto!',
+    coach_disclaimer: 'El coach IA es para motivación diaria, no es consejo médico. Si estás en crisis, contacta un número de emergencia local o a alguien de confianza.',
   },
 
   // ─────────────────────────────────────────────
@@ -381,6 +415,23 @@ export const locales = {
     footer_main: 'Gününüzü aydınlatmak için ❤️ ile yapıldı.',
     footer_sub: "BrightDay'i buna ihtiyacı olan biriyle paylaş.",
     lang_en: 'EN', lang_es: 'ES', lang_tr: 'TR', lang_zh: 'ZH',
+
+    // AI Coach
+    tab_coach: '🤖 YZ Koç',
+    coach_title: 'Yapay Zekâ Koçun',
+    coach_subtitle: 'Şu an nasıl hissettiğini yaz. Sana özel bir olumlama ve 2 dakikalık bir egzersiz önereyim.',
+    coach_label: 'Nasıl hissediyorsun?',
+    coach_placeholder: 'ör. Bugün yorgunum ve yapacak çok işim var...',
+    coach_examples: ['Bugün yorgunum', 'Stresliyim', 'Biraz üzgünüm', 'Odaklanamıyorum'],
+    coach_button: 'Kıvılcımımı ver ✨',
+    coach_thinking: 'Düşünüyorum...',
+    coach_affirmation: 'Sana özel olumlama',
+    coach_exercise: '2 dakikalık egzersizin',
+    coach_again: '↻ Bir tane daha',
+    coach_error: 'Bir şeyler ters gitti. Lütfen birazdan tekrar dene.',
+    coach_busy: 'Koç şu an çok yoğun. Lütfen bir dakika sonra tekrar dene.',
+    coach_not_configured: 'Yapay zekâ koçu henüz açılmadı. Yakında tekrar bak!',
+    coach_disclaimer: 'Yapay zekâ koçu günlük motivasyon içindir, tıbbi tavsiye değildir. Kriz içindeysen lütfen 112\'yi ya da güvendiğin birini ara.',
   },
 
   // ─────────────────────────────────────────────
@@ -505,6 +556,23 @@ export const locales = {
     footer_main: '用 ❤️ 打造，每天为你带来光明。',
     footer_sub: '把BrightDay分享给今天需要它的人。',
     lang_en: 'EN', lang_es: 'ES', lang_tr: 'TR', lang_zh: 'ZH',
+
+    // AI Coach
+    tab_coach: '🤖 AI教练',
+    coach_title: '你的AI教练',
+    coach_subtitle: '告诉我你现在的感受。我会给你一句专属的肯定语和一个2分钟的小练习。',
+    coach_label: '你现在感觉怎么样？',
+    coach_placeholder: '例如：我很累，今天还有很多事要做……',
+    coach_examples: ['我很累', '我感到有压力', '我有点难过', '我无法集中注意力'],
+    coach_button: '给我一点火花 ✨',
+    coach_thinking: '思考中……',
+    coach_affirmation: '你的专属肯定语',
+    coach_exercise: '你的2分钟练习',
+    coach_again: '↻ 再来一个',
+    coach_error: '出错了。请稍后再试。',
+    coach_busy: '教练现在很忙。请一分钟后再试。',
+    coach_not_configured: 'AI教练还没有开启，请稍后再来！',
+    coach_disclaimer: 'AI教练用于日常激励，不是医疗建议。如果你正处于危机中，请联系当地紧急电话或你信任的人。',
   },
 }
 
