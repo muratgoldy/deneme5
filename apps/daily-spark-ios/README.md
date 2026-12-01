@@ -1,6 +1,6 @@
 # Daily Spark for iPhone
 
-The App Store version of Daily Spark. It wraps the Daily Spark web app (`www/index.html`, copied from the
+The App Store version of Daily Spark. It wraps the Daily Spark web app (`www/index.html`, Daily Spark v11 copied from the
 claude.ai artifact) in a native iPhone shell built with [Capacitor](https://capacitorjs.com), and adds:
 
 - **Native daily reminder**: a local notification at the time you pick, with a different quote every day. No server.
@@ -18,7 +18,7 @@ GitHub Actions (`.github/workflows/daily-spark-ios.yml`) runs on Apple's macOS m
 
 ## Updating the app content
 
-When Daily Spark (the web version) changes, copy the newest HTML over `www/index.html` and keep the last line
+When Daily Spark (the web version) changes, copy the newest single-file build (project files `daily-spark/daily-spark-vNN.html`) over `www/index.html` and keep the last line
 `<script src="native-bridge.js"></script>` before `</body>`. Push, and a new TestFlight build appears.
 
 ## Settings to know
