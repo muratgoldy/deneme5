@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 45
     defaults:
       run:
+        shell: bash
         working-directory: apps/daily-spark-ios
     env:
       HAS_SIGNING: ${{ secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
