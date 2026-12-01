@@ -38,7 +38,11 @@ export default function NewsletterSection() {
       const res = await fetch('/.netlify/functions/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ email }).toString(),
+        body: new URLSearchParams({
+          email,
+          // So the daily email arrives at 08:00 in the subscriber's own time zone.
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+        }).toString(),
       })
       const data = await res.json()
       if (res.ok && data.success) {
