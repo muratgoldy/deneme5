@@ -1,0 +1,14 @@
+{
+  "appId": "app.dailyspark.ios",
+  "appName": "Daily Spark",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FFF8E7"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#FF6B3D"
+    }
+  }
+}
