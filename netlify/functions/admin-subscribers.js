@@ -1,17 +1,19 @@
 import { getStore } from '@netlify/blobs'
+import { escapeHtml } from '../lib/newsletter.js'
 
-export const handler = async (event) => {
+export default async (req) => {
   // Simple password protection via query param: ?key=YOUR_ADMIN_KEY
   const adminKey = process.env.ADMIN_KEY
-  const { key } = event.queryStringParameters || {}
-  if (adminKey && key !== adminKey) {
-    return { statusCode: 401, body: JSON.stringify({ error: 'Unauthorized' }) }
+  const key = new URL(req.url).searchParams.get('key')
+  // Subscriber emails are personal data: refuse to show them unless ADMIN_KEY is set.
+  if (!adminKey || key !== adminKey) {
+    return new Response(JSON.stringify({ error: adminKey ? 'Unauthorized' : 'Set ADMIN_KEY in Netlify environment variables first' }), { status: 401 })
   }
 
   try {
     const store = getStore('subscribers')
     const { blobs } = await store.list()
-    const records = await Promise.all(blobs.map(b => store.getJSON(b.key)))
+    const records = await Promise.all(blobs.map(b => store.get(b.key, { type: 'json' })))
     const subscribers = records.filter(Boolean).sort((a, b) =>
       new Date(b.subscribedAt) - new Date(a.subscribedAt)
     )
@@ -29,28 +31,23 @@ tr:last-child td{border-bottom:none}
 <h1>☀️ BrightDay Subscribers</h1>
 <p>Total: <strong>${subscribers.length}</strong> subscriber${subscribers.length !== 1 ? 's' : ''}</p>
 <table>
-<thead><tr><th>#</th><th>Email</th><th>Subscribed</th><th>Status</th></tr></thead>
+<thead><tr><th>#</th><th>Email</th><th>Subscribed</th><th>Time zone</th><th>Last sent</th><th>Status</th></tr></thead>
 <tbody>
 ${subscribers.map((s, i) => `<tr>
   <td>${i + 1}</td>
-  <td>${s.email}</td>
+  <td>${escapeHtml(s.email)}</td>
   <td>${new Date(s.subscribedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+  <td>${escapeHtml(s.timeZone || 'UTC')}</td>
+  <td>${escapeHtml(s.lastSentDate || '—')}</td>
   <td><span class="badge">${s.active ? 'Active' : 'Inactive'}</span></td>
 </tr>`).join('')}
-${subscribers.length === 0 ? '<tr><td colspan="4" style="text-align:center;color:#9ca3af;padding:24px">No subscribers yet</td></tr>' : ''}
+${subscribers.length === 0 ? '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:24px">No subscribers yet</td></tr>' : ''}
 </tbody>
 </table>
 </body></html>`
 
-    return {
-      statusCode: 200,
-      headers: { 'Content-Type': 'text/html' },
-      body: html,
-    }
+    return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
   } catch (err) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: err.message }),
-    }
+    return new Response(JSON.stringify({ error: err.message }), { status: 500 })
   }
 }
