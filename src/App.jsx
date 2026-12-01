@@ -5,6 +5,7 @@ import QuoteSection from './components/QuoteSection.jsx'
 import ExerciseSection from './components/ExerciseSection.jsx'
 import DonationSection from './components/DonationSection.jsx'
 import VideosSection from './components/VideosSection.jsx'
+import InstallSection from './components/InstallSection.jsx'
 import NewsletterSection from './components/NewsletterSection.jsx'
 import FloatingPlayer from './components/FloatingPlayer.jsx'
 import Footer from './components/Footer.jsx'
@@ -39,6 +40,7 @@ function AppInner() {
         {activeTab === 'give' && <DonationSection />}
       </main>
 
+      <InstallSection />
       <NewsletterSection />
       <Footer />
       <FloatingPlayer />
