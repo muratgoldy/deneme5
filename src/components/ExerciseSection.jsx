@@ -1,5 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../LanguageContext.jsx'
+import {
+  getSavedCode, saveCode, newCode, normalizeCode,
+  mergeProgress, pullProgress, pushProgress,
+} from '../progressSync.js'
 
 const DAILY_GOAL = 3
 
@@ -93,27 +97,31 @@ const EXERCISE_STATIC = [
 const TODAY = new Date().toDateString()
 const YESTERDAY = new Date(Date.now() - 86400000).toDateString()
 
+// Turn any saved copy (local or cloud) into today's view: reset streak/today if days were missed.
+function normalizeProgress(raw = {}) {
+  const isToday = raw.lastDate === TODAY
+  const wasYesterday = raw.lastDate === YESTERDAY
+  return {
+    streak:     isToday || wasYesterday ? (raw.streak || 0) : 0,
+    lastDate:   raw.lastDate || null,
+    total:      raw.total || 0,
+    points:     raw.points || 0,
+    badges:     raw.badges || [],
+    todayIds:   isToday ? (raw.todayIds || []) : [],
+    todayCount: isToday ? (raw.todayCount || 0) : 0,
+  }
+}
+
 function loadProgress() {
   try {
-    const raw = JSON.parse(localStorage.getItem('brightday-progress') || '{}')
-    const isToday = raw.lastDate === TODAY
-    const wasYesterday = raw.lastDate === YESTERDAY
-    return {
-      streak:     isToday || wasYesterday ? (raw.streak || 0) : 0,
-      lastDate:   raw.lastDate || null,
-      total:      raw.total || 0,
-      points:     raw.points || 0,
-      badges:     raw.badges || [],
-      todayIds:   isToday ? (raw.todayIds || []) : [],
-      todayCount: isToday ? (raw.todayCount || 0) : 0,
-    }
+    return normalizeProgress(JSON.parse(localStorage.getItem('brightday-progress') || '{}'))
   } catch {
-    return { streak: 0, lastDate: null, total: 0, points: 0, badges: [], todayIds: [], todayCount: 0 }
+    return normalizeProgress()
   }
 }
 
 function saveProgress(p) {
-  localStorage.setItem('brightday-progress', JSON.stringify(p))
+  try { localStorage.setItem('brightday-progress', JSON.stringify(p)) } catch { /* private mode */ }
 }
 
 export default function ExerciseSection() {
@@ -122,6 +130,77 @@ export default function ExerciseSection() {
   const [progress, setProgress] = useState(loadProgress)
   const [celebrate, setCelebrate] = useState(false)
   const [justEarned, setJustEarned] = useState(null)
+
+  // --- Cloud backup with a sync code ---
+  const [syncCode, setSyncCode] = useState(getSavedCode)
+  const [syncStatus, setSyncStatus] = useState('idle') // idle | saving | saved | offline
+  const [restoreOpen, setRestoreOpen] = useState(false)
+  const [restoreInput, setRestoreInput] = useState('')
+  const [restoreMsg, setRestoreMsg] = useState(null) // { ok, text }
+  const [copied, setCopied] = useState(false)
+  const pushTimer = useRef(null)
+
+  const applyRemote = (remote) => {
+    setProgress((local) => {
+      const merged = normalizeProgress(mergeProgress(local, remote))
+      saveProgress(merged)
+      return merged
+    })
+  }
+
+  // On open: bring in anything saved from another phone.
+  useEffect(() => {
+    if (!syncCode) return
+    pullProgress(syncCode)
+      .then((remote) => { if (remote) applyRemote(remote) })
+      .catch(() => setSyncStatus('offline'))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // After every change: back it up (a code is created after the first exercise).
+  useEffect(() => {
+    if (!progress.total) return
+    let code = syncCode
+    if (!code) {
+      code = newCode()
+      saveCode(code)
+      setSyncCode(code)
+    }
+    clearTimeout(pushTimer.current)
+    setSyncStatus('saving')
+    pushTimer.current = setTimeout(() => {
+      pushProgress(code, progress)
+        .then(() => setSyncStatus('saved'))
+        .catch(() => setSyncStatus('offline'))
+    }, 800)
+    return () => clearTimeout(pushTimer.current)
+  }, [progress, syncCode])
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(syncCode)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch { /* clipboard blocked: the code is still visible to write down */ }
+  }
+
+  const restore = async () => {
+    const code = normalizeCode(restoreInput)
+    if (!code) { setRestoreMsg({ ok: false, text: t('sync_bad_code') }); return }
+    setRestoreMsg({ ok: true, text: t('sync_loading') })
+    try {
+      const remote = await pullProgress(code)
+      if (!remote) { setRestoreMsg({ ok: false, text: t('sync_not_found') }); return }
+      saveCode(code)
+      setSyncCode(code)
+      applyRemote(remote)
+      setRestoreMsg({ ok: true, text: t('sync_restored') })
+      setRestoreInput('')
+      setTimeout(() => { setRestoreOpen(false); setRestoreMsg(null) }, 2500)
+    } catch {
+      setRestoreMsg({ ok: false, text: t('sync_error') })
+    }
+  }
 
   const BADGES = [
     { id: 'first',    emoji: '⭐', label: t('badge_first_label'),    desc: t('badge_first_desc'),    req: (p) => p.total >= 1 },
@@ -230,6 +309,50 @@ export default function ExerciseSection() {
             </div>
           )
         })}
+      </div>
+
+
+      <div className="sync-card">
+        <div className="sync-head">
+          <span className="sync-icon">☁️</span>
+          <div className="sync-body">
+            <p className="sync-title">{t('sync_title')}</p>
+            {syncCode ? (
+              <>
+                <div className="sync-code-row">
+                  <code className="sync-code">{syncCode}</code>
+                  <button className="sync-btn" onClick={copyCode}>{copied ? t('sync_copied') : t('sync_copy')}</button>
+                </div>
+                <p className="sync-hint">
+                  {syncStatus === 'saving' && t('sync_saving')}
+                  {syncStatus === 'saved' && t('sync_saved')}
+                  {syncStatus === 'offline' && t('sync_offline')}
+                  {syncStatus === 'idle' && t('sync_hint')}
+                </p>
+              </>
+            ) : (
+              <p className="sync-hint">{t('sync_none')}</p>
+            )}
+          </div>
+        </div>
+        {!restoreOpen ? (
+          <button className="sync-link" onClick={() => setRestoreOpen(true)}>{t('sync_have_code')}</button>
+        ) : (
+          <div className="sync-restore">
+            <input
+              className="sync-input"
+              value={restoreInput}
+              onChange={(e) => setRestoreInput(e.target.value)}
+              placeholder="XXXXX-XXXXX"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
+              maxLength={13}
+            />
+            <button className="sync-btn sync-btn-primary" onClick={restore}>{t('sync_restore')}</button>
+          </div>
+        )}
+        {restoreMsg && <p className={`sync-msg ${restoreMsg.ok ? 'ok' : 'err'}`}>{restoreMsg.text}</p>}
       </div>
 
       <p className="section-subtitle" style={{ marginTop: 20 }}>{t('ex_section_subtitle')}</p>
