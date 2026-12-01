@@ -89,6 +89,9 @@ export default function QuoteSection() {
   const [affirmIndex, setAffirmIndex] = useState(() => dayOfYear % affirmations.length)
   const [animating, setAnimating] = useState(false)
 
+  const quote = quotes[index]
+  const color = categoryColors[quote.category] || '#FF6B35'
+
   const nextQuote = () => {
     if (animating) return
     setAnimating(true)

@@ -1720,3 +1720,82 @@ body {
   font-size: 0.85rem;
   padding: 12px 20px 20px;
 }
+
+/* ===== AI COACH ===== */
+.coach-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.coach-label { font-weight: 700; color: var(--text); }
+.coach-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem; /* 16px stops iPhone from zooming in */
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  resize: vertical;
+  color: var(--text);
+  background: var(--bg);
+}
+.coach-input:focus { outline: none; border-color: var(--primary); }
+.coach-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.coach-chip {
+  background: #fff8f5;
+  border: 1px solid #fde8d8;
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+.coach-chip:hover { background: var(--primary); color: white; }
+.coach-submit { align-self: flex-start; }
+.coach-submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.coach-loading { display: flex; gap: 8px; justify-content: center; padding: 20px; }
+.coach-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--primary);
+  animation: coach-bounce 1s infinite ease-in-out;
+}
+.coach-dot:nth-child(2) { animation-delay: 0.15s; background: #F15BB5; }
+.coach-dot:nth-child(3) { animation-delay: 0.3s; background: #9B5DE5; }
+@keyframes coach-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.coach-error {
+  background: #fef2f2; color: #b91c1c;
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+}
+.coach-result { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.coach-result > div { width: 100%; }
+.coach-support {
+  background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+  border-radius: 12px; padding: 14px 16px; font-weight: 600;
+}
+.coach-exercise {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #9B5DE5;
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.coach-exercise h3 {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: #9B5DE5; margin-bottom: 6px;
+}
+.coach-exercise h4 { font-size: 1.15rem; margin-bottom: 10px; }
+.coach-exercise ol { padding-left: 22px; margin-bottom: 12px; }
+.coach-exercise li { margin-bottom: 6px; }
+.coach-why { color: var(--text-muted); font-size: 0.92rem; }
+.coach-disclaimer { color: var(--text-muted); font-size: 0.8rem; margin-top: 24px; }
